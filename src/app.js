@@ -21,9 +21,9 @@ const GAMES = [
   {
     id: 'gryaz', num: '02', name: 'ГРЯЗЬ', cls: 't-gryaz', color: '#ff2a44', room: 'Лаунж',
     url: 'https://gryaz.onrender.com/', host: 'gryaz.onrender.com',
-    meta: '3–10 игроков · смешные ответы',
-    tagline: 'Вопросы — из колоды. Ответы — у тебя на руках.',
-    text: 'Судья по очереди тянет вопрос, остальные кладут рубашкой вверх самую смешную карту из шести на руке. Судья читает ответы вслух и выбирает лучший — его хозяин получает очко.',
+    meta: '3–10 игроков · суперсилы с подвохом',
+    tagline: 'Суперсилы — из колоды. Подвохи — у тебя на руках.',
+    text: 'Судья по очереди тянет суперсилу, остальные кладут рубашкой вверх подвох из шести карт на руке: «Ты умеешь летать, но только задом наперёд». Судья читает вслух и отдаёт очко за самый смешной.',
     facts: [['Игроки', '3–10'], ['Колоды', 'Приличная и злая 18+'], ['Голосовой чат', 'Есть'], ['Партия', 'До 5, 7 или 10 очков']],
     az: -0.14, pad: 0.24,
   },
@@ -1114,10 +1114,11 @@ function buildLounge(i) {
   mk(Rt, box(1.02, 0.02, 0.02), edge, tcx, 0.4, tcz + 1.11, o);
   mk(Rt, box(1.02, 0.02, 0.02), edge, tcx, 0.4, tcz - 1.11, o);
   mk(Rt, box(0.02, 0.02, 2.22), edge, tcx + 0.51, 0.4, tcz, o);
-  const QUESTION = 'Лучший способ пережить понедельник — это ____.';
-  const ANSWERS = ['Бабушкин сервиз', 'Голосовое на семь минут', 'Кредит на кальян', 'Чужой вайфай', 'Тайный чат без мамы'];
-  const qTx = texQuestion(QUESTION);
-  const ansMats = ANSWERS.map((a) => std(0xffffff, { map: texAnswer(a), roughness: 0.5, emissive: 0xfff3e0, emissiveIntensity: 0 }));
+  // карты из колоды ГРЯЗИ: красная — суперсила, белые — подвохи
+  const POWER = 'Ты умеешь летать';
+  const CATCHES = ['…но только задом наперёд', '…но только в мокрых носках', '…но только по вторникам', '…но только в присутствии тёщи', '…но только в костюме курицы'];
+  const qTx = texQuestion(POWER);
+  const ansMats = CATCHES.map((a) => std(0xffffff, { map: texAnswer(a), roughness: 0.5, emissive: 0xfff3e0, emissiveIntensity: 0 }));
   const creamBack = std(0xffffff, { map: texCreamBack(), roughness: 0.5 });
   const redBack = std(0x9c0c24, { roughness: 0.5 });
   const qMat = std(0xffffff, { map: qTx, roughness: 0.45, emissive: 0xffffff, emissiveMap: qTx, emissiveIntensity: 0.25 });
