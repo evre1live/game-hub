@@ -1,7 +1,7 @@
 {
   "name": "game-hub",
   "private": true,
-  "description": "Три комнаты — 3D-хаб онлайн-игр «Дикий Запад», «ГРЯЗЬ» и «Под Землёй»",
+  "description": "Три комнаты — 3D-хаб онлайн-игр «Дикий Запад», «ГРЯЗЬ» и «Под Землёй»; у входа — «ТАКСИ»",
   "scripts": {
     "build": "node tools/build.js",
     "test": "node tools/check.js",
@@ -10,6 +10,7 @@
   "devDependencies": {
     "@fontsource/cormorant-sc": "5.3.0",
     "@fontsource/dela-gothic-one": "5.3.0",
+    "@fontsource/fira-sans": "5.3.0",
     "@fontsource/golos-text": "5.3.0",
     "@fontsource/podkova": "5.3.0",
     "@fontsource/unbounded": "5.3.0",

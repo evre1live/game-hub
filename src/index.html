@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Три комнаты</title>
-<meta name="description" content="Клуб настольных игр онлайн: «Дикий Запад», «ГРЯЗЬ» и «Под Землёй». Выберите комнату и играйте с друзьями в браузере.">
+<meta name="description" content="Клуб настольных игр онлайн: «Дикий Запад», «ГРЯЗЬ» и «Под Землёй». Выберите комнату и играйте с друзьями в браузере. У входа ждёт «ТАКСИ» — игра на одного.">
 <meta name="theme-color" content="#07080b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Три комнаты — клуб настольных игр онлайн">
@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080b'/%3E%3Crect x='10' y='22' width='12' height='30' rx='6' fill='%23f0a64e'/%3E%3Crect x='26' y='14' width='12' height='38' rx='6' fill='%23ff2a44'/%3E%3Crect x='42' y='22' width='12' height='30' rx='6' fill='%234fd39b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@700&family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&family=Podkova:wght@700;800&family=Unbounded:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@700&family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&family=Fira+Sans:ital,wght@1,800&family=Podkova:wght@700;800&family=Unbounded:wght@600;800&display=swap">
 <style>
 :root {
   /* Ночной клуб из трёх комнат-диорам. Каждая комната живёт в своём цвете,
@@ -29,6 +29,7 @@
   --west: #f0a64e;
   --gryaz: #ff2a44;
   --under: #4fd39b;
+  --taxi: #35d0e8;
   --accent: #efe9de;
   --display: 'Dela Gothic One', 'Golos Text', system-ui, sans-serif;
   --body: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -99,6 +100,7 @@ body.is-focus .tag, body.is-loading .tag { opacity: 0; pointer-events: none; }
 }
 .t-gryaz { font-family: 'Unbounded', var(--body); font-weight: 800; color: #ff2a44; letter-spacing: -.01em; }
 .t-under { font-family: 'Cormorant SC', Georgia, serif; font-weight: 700; color: #e4b968; letter-spacing: .02em; }
+.t-taxi { font-family: 'Fira Sans', var(--body); font-style: italic; font-weight: 800; color: #ffd23a; letter-spacing: .02em; }
 
 /* ---------- панель игры */
 .panel {
@@ -215,7 +217,7 @@ body:not(.is-loading) .loader { opacity: 0; visibility: hidden; }
 }
 body.portrait .tag-num { display: none; }
 body.portrait .tag { padding: 4px 10px 6px; }
-@media (max-width: 380px) { .sw span { display: none; } }
+@media (max-width: 480px) { .sw span { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .15s !important; }
 }
@@ -228,7 +230,7 @@ body.portrait .tag { padding: 4px 10px 6px; }
 </script>
 </head>
 <body class="is-loading">
-<canvas id="scene" tabindex="-1" aria-label="Три игровые комнаты в 3D: салун, неоновый лаунж и подземелье"></canvas>
+<canvas id="scene" tabindex="-1" aria-label="Три игровые комнаты в 3D: салун, неоновый лаунж и подземелье; у входа — стоянка такси"></canvas>
 
 <div class="ui">
   <div class="brand" aria-label="Три комнаты — клуб настольных игр">
@@ -247,7 +249,7 @@ body.portrait .tag { padding: 4px 10px 6px; }
       <button class="p-back" id="p-back" type="button">← Все комнаты</button>
       <div class="p-count">
         <button class="p-arrow" id="p-prev" type="button" aria-label="Предыдущая комната">←</button>
-        <span id="p-count">01 / 03</span>
+        <span id="p-count">01 / 04</span>
         <button class="p-arrow" id="p-next" type="button" aria-label="Следующая комната">→</button>
       </div>
     </div>
@@ -258,7 +260,7 @@ body.portrait .tag { padding: 4px 10px 6px; }
   <div class="hint" id="hint">
     <span>Нажмите на комнату, чтобы войти</span>
     <span>Перетащите, чтобы осмотреться</span>
-    <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> комнаты · <kbd>Esc</kbd> назад</span>
+    <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> комнаты · <kbd>4</kbd> такси · <kbd>Esc</kbd> назад</span>
   </div>
 </div>
 

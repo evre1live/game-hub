@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Три комнаты</title>
-<meta name="description" content="Клуб настольных игр онлайн: «Дикий Запад», «ГРЯЗЬ» и «Под Землёй». Выберите комнату и играйте с друзьями в браузере.">
+<meta name="description" content="Клуб настольных игр онлайн: «Дикий Запад», «ГРЯЗЬ» и «Под Землёй». Выберите комнату и играйте с друзьями в браузере. У входа ждёт «ТАКСИ» — игра на одного.">
 <meta name="theme-color" content="#07080b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Три комнаты — клуб настольных игр онлайн">
@@ -17,7 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080b'/%3E%3Crect x='10' y='22' width='12' height='30' rx='6' fill='%23f0a64e'/%3E%3Crect x='26' y='14' width='12' height='38' rx='6' fill='%23ff2a44'/%3E%3Crect x='42' y='22' width='12' height='30' rx='6' fill='%234fd39b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@700&family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&family=Podkova:wght@700;800&family=Unbounded:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@700&family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&family=Fira+Sans:ital,wght@1,800&family=Podkova:wght@700;800&family=Unbounded:wght@600;800&display=swap">
 <style>
 :root {
   /* Ночной клуб из трёх комнат-диорам. Каждая комната живёт в своём цвете,
@@ -29,6 +29,7 @@
   --west: #f0a64e;
   --gryaz: #ff2a44;
   --under: #4fd39b;
+  --taxi: #35d0e8;
   --accent: #efe9de;
   --display: 'Dela Gothic One', 'Golos Text', system-ui, sans-serif;
   --body: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -99,6 +100,7 @@ body.is-focus .tag, body.is-loading .tag { opacity: 0; pointer-events: none; }
 }
 .t-gryaz { font-family: 'Unbounded', var(--body); font-weight: 800; color: #ff2a44; letter-spacing: -.01em; }
 .t-under { font-family: 'Cormorant SC', Georgia, serif; font-weight: 700; color: #e4b968; letter-spacing: .02em; }
+.t-taxi { font-family: 'Fira Sans', var(--body); font-style: italic; font-weight: 800; color: #ffd23a; letter-spacing: .02em; }
 
 /* ---------- панель игры */
 .panel {
@@ -215,7 +217,7 @@ body:not(.is-loading) .loader { opacity: 0; visibility: hidden; }
 }
 body.portrait .tag-num { display: none; }
 body.portrait .tag { padding: 4px 10px 6px; }
-@media (max-width: 380px) { .sw span { display: none; } }
+@media (max-width: 480px) { .sw span { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .15s !important; }
 }
@@ -228,7 +230,7 @@ body.portrait .tag { padding: 4px 10px 6px; }
 </script>
 </head>
 <body class="is-loading">
-<canvas id="scene" tabindex="-1" aria-label="Три игровые комнаты в 3D: салун, неоновый лаунж и подземелье"></canvas>
+<canvas id="scene" tabindex="-1" aria-label="Три игровые комнаты в 3D: салун, неоновый лаунж и подземелье; у входа — стоянка такси"></canvas>
 
 <div class="ui">
   <div class="brand" aria-label="Три комнаты — клуб настольных игр">
@@ -247,7 +249,7 @@ body.portrait .tag { padding: 4px 10px 6px; }
       <button class="p-back" id="p-back" type="button">← Все комнаты</button>
       <div class="p-count">
         <button class="p-arrow" id="p-prev" type="button" aria-label="Предыдущая комната">←</button>
-        <span id="p-count">01 / 03</span>
+        <span id="p-count">01 / 04</span>
         <button class="p-arrow" id="p-next" type="button" aria-label="Следующая комната">→</button>
       </div>
     </div>
@@ -258,7 +260,7 @@ body.portrait .tag { padding: 4px 10px 6px; }
   <div class="hint" id="hint">
     <span>Нажмите на комнату, чтобы войти</span>
     <span>Перетащите, чтобы осмотреться</span>
-    <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> комнаты · <kbd>Esc</kbd> назад</span>
+    <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> комнаты · <kbd>4</kbd> такси · <kbd>Esc</kbd> назад</span>
   </div>
 </div>
 
@@ -270,7 +272,7 @@ body.portrait .tag { padding: 4px 10px 6px; }
 </div>
 
 <script type="module">
-/* Три комнаты — 3D-хаб трёх онлайн-игр.
+/* Три комнаты — 3D-хаб онлайн-игр: три комнаты и такси у входа.
    three.js r160. Всё процедурное: геометрия собирается в коде, текстуры рисуются на canvas. */
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -308,8 +310,22 @@ const GAMES = [
     facts: [['Игроки', '2–6'], ['Боты', 'Займут пустые места'], ['Голосовой чат', 'Есть'], ['Партия', 'До 5, 10, 15 или 20 уровня']],
     az: 0.14, pad: 0.16,
   },
+  {
+    // не комната, а улица перед клубом: одиночная игра без сервера
+    id: 'taksi', num: '04', name: 'ТАКСИ', cls: 't-taxi', color: '#35d0e8', room: 'У входа', side: true,
+    url: 'https://taksi-palma.onrender.com/', host: 'taksi-palma.onrender.com',
+    meta: '1 игрок · город, заказы, чаевые',
+    kicker: 'У входа · стоянка такси', cta: 'Сесть за руль →',
+    tagline: 'Пока друзья собираются, у входа ждёт жёлтое такси.',
+    text: 'Закатный Пальма-Бэй с видом сверху. Берите заказы, подбирайте пассажиров и везите их через мост, к пирсу или в театр «Рио». За быструю и аккуратную поездку дают чаевые — на них покупаются новые машины и улучшения.',
+    facts: [['Игроки', '1'], ['Управление', 'Клавиатура или стик на телефоне'], ['Гараж', 'Три машины, четыре улучшения'], ['Прогресс', 'Хранится в браузере']],
+    note: 'Игре не нужен сервер, поэтому она открывается сразу. Прогресс хранится в этом браузере.',
+    az: 0.06, pad: 0.22,
+  },
 ];
 const N = GAMES.length;
+const FLOOR = N > 3 ? 19.6 : 17.2; // шаг «этажей» на узком экране: чем их больше, тем мельче комнаты, а подписи того же размера
+const NR = GAMES.filter((g) => !g.side).length; // комнат в ряду; такси стоит отдельно, у входа
 
 /* ============================== окружение ============================== */
 const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
@@ -340,7 +356,7 @@ GAMES.forEach((g, i) => {
   tag.className = 'tag';
   tag.type = 'button';
   tag.style.setProperty('--c', g.color);
-  tag.innerHTML = `<span class="tag-num">${g.num} · ${g.room.toUpperCase()}</span><span class="tag-name ${g.cls}">${g.name}</span><span class="tag-meta">${g.meta}</span><span class="tag-cta">Войти в комнату →</span>`;
+  tag.innerHTML = `<span class="tag-num">${g.num} · ${g.room.toUpperCase()}</span><span class="tag-name ${g.cls}">${g.name}</span><span class="tag-meta">${g.meta}</span><span class="tag-cta">${g.cta || 'Войти в комнату →'}</span>`;
   tag.addEventListener('click', () => focusRoom(i));
   tag.addEventListener('pointerenter', () => { state.tagHover = i; });
   tag.addEventListener('pointerleave', () => { if (state.tagHover === i) state.tagHover = -1; });
@@ -355,7 +371,7 @@ function renderPanel(i) {
   ui.count.textContent = `${g.num} / ${String(N).padStart(2, '0')}`;
   const facts = g.facts.map(([k, v, wide]) => `<div${wide ? ' class="wide"' : ''}><dt>${k}</dt><dd>${v}</dd></div>`).join('');
   ui.pbody.innerHTML = `
-    <div class="p-kicker">Комната ${g.num} · ${g.room}</div>
+    <div class="p-kicker">${g.kicker || `Комната ${g.num} · ${g.room}`}</div>
     <h2 class="p-title ${g.cls}" id="p-title">${g.name}</h2>
     <p class="p-tag">${g.tagline}</p>
     <p class="p-text">${g.text}</p>
@@ -364,7 +380,7 @@ function renderPanel(i) {
     <a class="p-play" id="p-play" href="${g.url}"${framed ? ' target="_blank" rel="noopener"' : ''}>
       <span><b>Играть</b><small>${g.host}</small></span><i aria-hidden="true">→</i>
     </a>
-    <p class="p-note">Игра работает на бесплатном сервере. Если в ней давно никого не было, первый вход займёт до минуты.</p>`;
+    <p class="p-note">${g.note || 'Игра работает на бесплатном сервере. Если в ней давно никого не было, первый вход займёт до минуты.'}</p>`;
   $('p-play').addEventListener('click', (e) => enterGame(e, i));
   ui.pbody.scrollTop = 0;
   requestAnimationFrame(() => ui.pbody.classList.toggle('scrolls', ui.pbody.scrollHeight > ui.pbody.clientHeight + 2));
@@ -410,7 +426,7 @@ function showOverview() {
 
 /* сервер бесплатного тарифа засыпает — будим его заранее, пока человек читает описание */
 function wake(i) {
-  if (framed || state.woke.has(i)) return;
+  if (framed || state.woke.has(i) || GAMES[i].side) return; // у такси сервера нет — будить нечего
   state.woke.add(i);
   try { fetch(GAMES[i].url, { mode: 'no-cors', cache: 'no-store' }).catch(() => {}); } catch (e) { /* без сети */ }
 }
@@ -468,6 +484,7 @@ const PI = Math.PI;
 
 /* ============================== сцена: константы ============================== */
 const W = 10, D = 10, H = 5.5, TW = 0.3; // комната 10×10 м, стены 5,5 м
+const RW = W, RD = D;
 const IX = -W / 2 + TW, IZ = -D / 2 + TW; // внутренние грани левой и задней стены
 const BASE_AZ = PI / 4, BASE_EL = 0.6;
 
@@ -1047,7 +1064,7 @@ function particles(room, parent, n, color, size, init, opacity = 1) {
   } };
 }
 
-function makeRoom(i, floorMat) {
+function makeRoom(i, floorMat, W = RW, D = RD) {
   const g = GAMES[i];
   const grp = new THREE.Group();
   scene.add(grp);
@@ -1751,6 +1768,241 @@ function buildDungeon(i) {
   return room;
 }
 
+/* ---------- у входа: стоянка такси ---------- */
+const SWD = 6.6; // ширина улочки: уже комнат — это не комната, а улица перед клубом
+function texAsphalt() { // 6,6 × 10 м, 80 пикселей на метр; верх холста — у задней стены
+  const [c, g] = cv(528, 800);
+  g.fillStyle = '#2b2630'; g.fillRect(0, 0, 528, 800);
+  speck(g, 0, 0, 528, 800, 2600, '#ffffff', 0.02, 0.07, 1, 2);
+  speck(g, 0, 0, 528, 800, 1800, '#000000', 0.05, 0.16, 1, 3);
+  const px = (x) => (x + SWD / 2) * 80, pz = (z) => (z + D / 2) * 80;
+  // жёлтая рамка стоянки
+  g.strokeStyle = '#f2c230'; g.lineWidth = 7; g.setLineDash([34, 22]);
+  g.strokeRect(px(-0.6), pz(-3.0), px(1.75) - px(-0.6), pz(2.1) - pz(-3.0));
+  g.setLineDash([]);
+  // край дороги и «зебра» у переднего края
+  g.fillStyle = 'rgba(240,232,220,.8)'; g.fillRect(px(3.0), 0, 6, 800);
+  for (let x = -0.85; x < 3.0; x += 0.9) g.fillRect(px(x), pz(3.75), 36, pz(4.75) - pz(3.75));
+  g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(px(-1.1), 0, 22, 800); // тень у бордюра
+  return T(c);
+}
+function texPaving() {
+  const [c, g] = cv(256, 256);
+  g.fillStyle = '#7d5a52'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { g.fillStyle = shade('#c98f7a', R(-10, 10)); g.fillRect(i * 128 + 3, j * 128 + 3, 122, 122); }
+  speck(g, 0, 0, 256, 256, 500, '#000000', 0.03, 0.1, 1, 3);
+  return T(c);
+}
+function texPlaster(base) {
+  const [c, g] = cv(256, 256);
+  g.fillStyle = base; g.fillRect(0, 0, 256, 256);
+  speck(g, 0, 0, 256, 256, 900, '#ffffff', 0.02, 0.06, 1, 3);
+  speck(g, 0, 0, 256, 256, 900, '#000000', 0.02, 0.07, 1, 3);
+  return T(c);
+}
+function texMiami() { // панно на торце улицы: закат над бухтой
+  const [c, g] = cv(864, 560);
+  const sky = g.createLinearGradient(0, 0, 0, 380);
+  sky.addColorStop(0, '#3a2a78'); sky.addColorStop(0.45, '#c8408c'); sky.addColorStop(0.8, '#ff8a5a'); sky.addColorStop(1, '#ffd08a');
+  g.fillStyle = sky; g.fillRect(0, 0, 864, 560);
+  g.fillStyle = '#fff2c0'; g.beginPath(); g.arc(432, 372, 118, PI, 0); g.fill();
+  g.fillStyle = '#c8408c'; for (let k = 0; k < 4; k++) g.fillRect(300, 300 + k * 22, 264, 6 + k * 2); // полосы на солнце
+  const sea = g.createLinearGradient(0, 372, 0, 560);
+  sea.addColorStop(0, '#1f8f9a'); sea.addColorStop(1, '#123a5c');
+  g.fillStyle = sea; g.fillRect(0, 372, 864, 188);
+  g.fillStyle = 'rgba(255,220,150,.55)'; for (let k = 0; k < 9; k++) g.fillRect(432 - 130 + k * 9, 386 + k * 18, 260 - k * 18, 5);
+  // силуэты пальм
+  g.strokeStyle = '#1a1030'; g.fillStyle = '#1a1030'; g.lineCap = 'round';
+  for (const [x, h, lean] of [[120, 300, 26], [220, 210, -18], [716, 330, -30], [628, 220, 16]]) {
+    g.lineWidth = 13; g.beginPath(); g.moveTo(x, 560); g.quadraticCurveTo(x + lean, 560 - h * 0.5, x + lean * 1.6, 560 - h); g.stroke();
+    const tx = x + lean * 1.6, ty = 560 - h;
+    g.lineWidth = 9;
+    for (let k = 0; k < 7; k++) { const a = -PI + k * PI / 6; g.beginPath(); g.moveTo(tx, ty); g.quadraticCurveTo(tx + Math.cos(a) * 60, ty + Math.sin(a) * 60 - 22, tx + Math.cos(a) * 104, ty + Math.sin(a) * 52 + 30); g.stroke(); }
+  }
+  g.fillStyle = '#fff0d6'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  fitFont(g, 'ПАЛЬМА-БЭЙ', 'italic 800', '"Fira Sans", "Golos Text", sans-serif', 84, 620);
+  g.shadowColor = 'rgba(26,16,48,.7)'; g.shadowBlur = 12; g.fillText('ПАЛЬМА-БЭЙ', 432, 110); g.shadowBlur = 0;
+  return T(c);
+}
+function texTaxiNeon() {
+  const [c, g] = cv(1024, 288);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  fitFont(g, 'ТАКСИ', 'italic 800', '"Fira Sans", "Golos Text", sans-serif', 230, 900);
+  g.lineJoin = 'round';
+  g.shadowColor = '#ff4fa3'; g.shadowBlur = 34; g.strokeStyle = '#ff4fa3'; g.lineWidth = 16; g.strokeText('ТАКСИ', 512, 150); g.strokeText('ТАКСИ', 512, 150);
+  g.shadowBlur = 0; g.strokeStyle = '#ffd3ea'; g.lineWidth = 6; g.strokeText('ТАКСИ', 512, 150);
+  return T(c);
+}
+function texShopWindow() { // освещённая витрина диспетчерской
+  const [c, g] = cv(432, 248);
+  const gr = g.createLinearGradient(0, 0, 0, 248);
+  gr.addColorStop(0, '#ffe2a0'); gr.addColorStop(1, '#ff9d5c');
+  g.fillStyle = gr; g.fillRect(0, 0, 432, 248);
+  g.fillStyle = 'rgba(90,40,50,.55)'; g.fillRect(40, 150, 150, 98); g.fillRect(250, 120, 60, 128); g.beginPath(); g.arc(280, 100, 26, 0, PI * 2); g.fill(); // стойка и диспетчер
+  g.fillStyle = '#1d4a4a'; g.fillRect(0, 0, 432, 10); g.fillRect(0, 238, 432, 10); g.fillRect(0, 0, 10, 248); g.fillRect(422, 0, 10, 248); g.fillRect(211, 0, 10, 248);
+  return T(c);
+}
+function texStripes(a, b) {
+  const [c, g] = cv(256, 64);
+  for (let k = 0; k < 8; k++) { g.fillStyle = k % 2 ? a : b; g.fillRect(k * 32, 0, 32, 64); }
+  return T(c);
+}
+function texChecker() {
+  const [c, g] = cv(512, 32);
+  g.fillStyle = '#fff0d6'; g.fillRect(0, 0, 512, 32);
+  g.fillStyle = '#1b1620'; for (let k = 0; k < 32; k++) g.fillRect(k * 16, (k % 2) * 16, 16, 16);
+  return T(c);
+}
+function texTaxiSign() {
+  const [c, g] = cv(256, 96);
+  g.fillStyle = '#fff3b8'; g.fillRect(0, 0, 256, 96);
+  g.fillStyle = '#1b1620'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '800 64px "Fira Sans", "Golos Text", sans-serif'; g.fillText('TAXI', 128, 52);
+  return T(c);
+}
+
+function buildStreet(i) {
+  const w = SWD, ix = -w / 2 + TW;
+  const room = makeRoom(i, std(0xffffff, { map: texAsphalt(), roughness: 0.62, metalness: 0.08 }), w, D);
+  const Rt = room.root;
+  const o = { cast: false, recv: false };
+  const TOX = [0, PI / 2, 0]; // плоскость лицом к +x — на левую стену
+
+  // стены: фасад клуба слева и торец улицы с панно
+  const coral = texPlaster('#d98672'); coral.repeat.set(0.4, 0.4);
+  const face = std(0xffffff, { map: coral, roughness: 0.9 }), dark = std(0x221a22, { roughness: 0.6 });
+  const ex = (s) => new THREE.ExtrudeGeometry(s, { depth: TW, bevelEnabled: false });
+  mk(Rt, ex(rectShape(w, H)), [face, dark], -w / 2, 0, -D / 2);
+  mk(Rt, ex(rectShape(D - TW, H)), [face, dark], -w / 2, 0, D / 2, { r: TOX });
+  mk(Rt, box(w + 0.04, 0.12, TW + 0.06), dark, 0, H + 0.06, -D / 2 + TW / 2);
+  mk(Rt, box(TW + 0.06, 0.12, D - TW + 0.02), dark, -w / 2 + TW / 2, H + 0.06, TW / 2 + 0.01);
+  const cream = std(0xf3e2c8, { roughness: 0.7 }), teal = std(0x1f6f6c, { roughness: 0.5 });
+  mk(Rt, box(0.14, 0.16, D - TW), cream, ix + 0.07, 4.98, TW / 2);
+  mk(Rt, box(0.1, 0.5, D - TW), std(0x8f4a4a, { roughness: 0.8 }), ix + 0.05, 0.39, TW / 2);
+  const led = glow(room, GAMES[i].color, 2.4);
+  mk(Rt, box(w - TW, 0.04, 0.04), led, TW / 2, H + 0.14, IZ - 0.02, o);
+  mk(Rt, box(0.04, 0.04, D - TW), led, ix - 0.02, H + 0.14, TW / 2, o);
+
+  // тротуар и бордюр
+  const pav = texPaving(); pav.repeat.set(2, 10);
+  mk(Rt, box(1.9, 0.14, D - TW), std(0xffffff, { map: pav, roughness: 0.85 }), ix + 0.95, 0.07, TW / 2);
+  mk(Rt, box(0.12, 0.17, D - TW), std(0xf0d8c0, { roughness: 0.7 }), ix + 1.9, 0.085, TW / 2);
+
+  // панно на торце
+  const mural = glow(room, 0xffffff, 0.82, { map: texMiami() });
+  mk(Rt, plane(5.4, 3.5), mural, TW / 2, 2.75, IZ + 0.04, o);
+  mk(Rt, box(5.7, 0.12, 0.1), cream, TW / 2, 4.56, IZ + 0.06); mk(Rt, box(5.7, 0.12, 0.1), cream, TW / 2, 0.94, IZ + 0.06);
+  mk(Rt, box(0.12, 3.74, 0.1), cream, TW / 2 - 2.79, 2.75, IZ + 0.06); mk(Rt, box(0.12, 3.74, 0.1), cream, TW / 2 + 2.79, 2.75, IZ + 0.06);
+  const muralLight = addLight(room, new THREE.PointLight(0xff7ab0, 16, 0, 2), 16);
+  muralLight.position.set(0.4, 3.0, IZ + 1.6); Rt.add(muralLight);
+
+  // фасад: витрина с маркизой, дверь, неоновая вывеска
+  mk(Rt, plane(2.7, 1.55), glow(room, 0xffffff, 1.2, { map: texShopWindow() }), ix + 0.03, 1.9, -1.7, { r: TOX, cast: false, recv: false });
+  mk(Rt, box(0.95, 0.06, 3.0), std(0xffffff, { map: texStripes('#1f8f8a', '#f3e2c8'), roughness: 0.8 }), ix + 0.44, 2.9, -1.7, { r: [0, 0, -0.42] });
+  mk(Rt, box(0.04, 2.44, 1.31), cream, ix + 0.02, 1.36, 1.95);
+  mk(Rt, plane(1.15, 2.3), teal, ix + 0.045, 1.29, 1.95, { r: TOX, cast: false });
+  mk(Rt, plane(0.5, 0.62), glow(room, 0xffd9a0, 1.1), ix + 0.055, 1.78, 1.95, { r: TOX, cast: false, recv: false });
+  const signMat = glow(room, 0xffffff, 2.3, { map: texTaxiNeon(), transparent: true, alphaTest: 0.05, depthWrite: false }, true);
+  mk(Rt, plane(3.7, 1.04), signMat, ix + 0.05, 4.05, -0.2, { r: TOX, cast: false, recv: false });
+  sprite(room, Rt, TX.glow, 0xff4fa3, 0.3, [5, 2.6], ix + 0.4, 4.0, -0.2);
+  const signLight = addLight(room, new THREE.PointLight(0xff4fa3, 20, 0, 2), 20);
+  signLight.position.set(ix + 1.1, 3.7, -0.2); Rt.add(signLight);
+
+  // пальма
+  const palm = group(Rt, ix + 0.85, 0.14, -3.3);
+  mk(palm, cyl(0.5, 0.5, 0.05, 16), std(0x3a2a22, { roughness: 1 }), 0, 0.03, 0, { cast: false });
+  const bark = std(0x8a5f42, { roughness: 0.9 });
+  let tx = 0, ty = 0;
+  for (let k = 0; k < 7; k++) { mk(palm, cyl(0.15 - k * 0.012, 0.17 - k * 0.012, 0.66, 8), bark, tx, ty + 0.33, 0, { r: [0, 0, -0.07 * k] }); tx += 0.045 * k; ty += 0.62; }
+  const crown = group(palm, tx, ty + 0.06, 0);
+  const leafMat = std(0x2f9a56, { roughness: 0.7, emissive: 0x06220f });
+  // лист из двух звеньев: первое тянется вверх и в сторону, второе свисает
+  const leafA = new THREE.CylinderGeometry(0.3, 0.2, 1.15, 4); leafA.scale(0.1, 1, 1); leafA.translate(0, 0.575, 0);
+  const leafB = new THREE.ConeGeometry(0.3, 1.45, 4); leafB.scale(0.1, 1, 1); leafB.translate(0, 0.725, 0);
+  for (let k = 0; k < 10; k++) {
+    const g2 = group(crown, 0, 0, 0, k * PI * 2 / 10 + 0.2);
+    const a = group(g2, 0, 0, 0); a.rotation.z = -(0.62 + (k % 3) * 0.2);
+    mk(a, leafA, leafMat);
+    const b2 = group(a, 0, 1.13, 0); b2.rotation.z = -(0.75 + (k % 2) * 0.25);
+    mk(b2, leafB, leafMat);
+  }
+  mk(crown, sph(0.2, 10, 8), std(0x6a4a30, { roughness: 0.9 }), 0, -0.02, 0);
+
+  // фонарь
+  const lamp = group(Rt, ix + 1.55, 0.14, 3.35);
+  const iron = std(0x1d4a4a, { roughness: 0.5, metalness: 0.4 });
+  mk(lamp, cyl(0.05, 0.075, 3.9, 10), iron, 0, 1.95, 0);
+  mk(lamp, box(1.0, 0.06, 0.06), iron, 0.46, 3.86, 0);
+  mk(lamp, rbox(0.4, 0.12, 0.24, 0.04), iron, 0.95, 3.8, 0);
+  mk(lamp, sph(0.11, 12, 8), glow(room, 0xffd9a0, 3.2), 0.95, 3.71, 0, o);
+  sprite(room, lamp, TX.glow, 0xffc890, 0.5, 2.4, 0.95, 3.66, 0);
+  const lampLight = addLight(room, new THREE.PointLight(0xffc890, 34, 0, 2), 34);
+  lampLight.position.set(0.95, 3.5, 0); lamp.add(lampLight);
+
+  // такси
+  const car = group(Rt, 0.55, 0, -0.45, 0.1);
+  const yellow = std(0xffc21a, { roughness: 0.32, metalness: 0.15 }), chrome = std(0xd8dce0, { roughness: 0.25, metalness: 0.85 });
+  const glass = std(0x15303a, { roughness: 0.08, metalness: 0.6 }), rubber = std(0x15131a, { roughness: 0.9 });
+  mk(car, rbox(1.8, 0.5, 4.3, 0.13), yellow, 0, 0.58, 0);
+  mk(car, rbox(1.56, 0.44, 2.1, 0.1), glass, 0, 1.03, -0.3);
+  mk(car, rbox(1.6, 0.1, 2.02, 0.05), yellow, 0, 1.28, -0.3);
+  for (const sx of [-1, 1]) for (const sz of [-1, 0, 1]) mk(car, box(0.07, 0.42, 0.09), yellow, sx * 0.765, 1.04, -0.3 + sz * 0.98);
+  mk(car, rbox(1.84, 0.14, 0.16, 0.05), chrome, 0, 0.42, 2.13); mk(car, rbox(1.84, 0.14, 0.16, 0.05), chrome, 0, 0.42, -2.13);
+  mk(car, box(0.9, 0.16, 0.04), std(0x2a2630, { roughness: 0.4 }), 0, 0.62, 2.16);
+  const wheelGeo = cyl(0.33, 0.33, 0.24, 18), capGeo = cyl(0.17, 0.17, 0.26, 12);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { mk(car, wheelGeo, rubber, sx * 0.82, 0.33, sz * 1.38, { r: [0, 0, PI / 2] }); mk(car, capGeo, chrome, sx * 0.82, 0.33, sz * 1.38, { r: [0, 0, PI / 2] }); }
+  const chk = std(0xffffff, { map: texChecker(), roughness: 0.5 });
+  mk(car, plane(3.3, 0.17), chk, 0.905, 0.64, 0, { r: TOX, cast: false }); mk(car, plane(3.3, 0.17), chk, -0.905, 0.64, 0, { r: [0, -PI / 2, 0], cast: false });
+  const head = glow(room, 0xfff0c8, 3.2, {}, true), tail = glow(room, 0xff3040, 2.2);
+  for (const sx of [-1, 1]) { mk(car, box(0.34, 0.15, 0.05), head, sx * 0.62, 0.64, 2.17, o); mk(car, box(0.3, 0.12, 0.05), tail, sx * 0.66, 0.62, -2.17, o); }
+  mk(car, rbox(0.66, 0.2, 0.2, 0.05), glow(room, 0xffffff, 1.9, { map: texTaxiSign() }, true), 0, 1.44, -0.3, o);
+  const beam = fx(room, new THREE.MeshBasicMaterial({ map: TX.spill, color: 0xfff0c8, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), 0.4, true);
+  mk(car, plane(2.3, 3.0), beam, 0, 0.03, 3.67, { r: [PI / 2, 0, 0], cast: false, recv: false });
+  const headLight = addLight(room, new THREE.PointLight(0xfff0c8, 12, 0, 2), 12);
+  headLight.position.set(0, 0.7, 3.2); car.add(headLight);
+
+  // пассажир с чемоданом и мятная метка заказа
+  const pax = group(Rt, ix + 1.3, 0.14, 1.2, 0.9);
+  const skin = std(0xd9a07a, { roughness: 0.8 });
+  mk(pax, new THREE.CapsuleGeometry(0.2, 0.62, 6, 12), std(0xff6f91, { roughness: 0.8 }), 0, 1.02, 0);
+  mk(pax, new THREE.CapsuleGeometry(0.085, 0.55, 4, 8), std(0x2a3a5a, { roughness: 0.8 }), -0.1, 0.38, 0); mk(pax, new THREE.CapsuleGeometry(0.085, 0.55, 4, 8), std(0x2a3a5a, { roughness: 0.8 }), 0.1, 0.38, 0);
+  mk(pax, sph(0.17, 14, 10), skin, 0, 1.66, 0);
+  mk(pax, sph(0.18, 12, 8), std(0x3a2418, { roughness: 0.9 }), 0, 1.71, -0.03, { s: [1, 0.8, 1] });
+  const arm = group(pax, 0.24, 1.36, 0);
+  mk(arm, new THREE.CapsuleGeometry(0.06, 0.5, 4, 8), skin, 0.02, 0.3, 0);
+  mk(pax, rbox(0.4, 0.5, 0.2, 0.05), std(0x1f8f8a, { roughness: 0.6 }), -0.42, 0.25, 0.05);
+  mk(pax, box(0.03, 0.26, 0.03), chrome, -0.42, 0.62, 0.05);
+  const mint = '#62eeae';
+  const pin = group(Rt, ix + 1.3, 2.5, 1.2);
+  const pinMat = glow(room, mint, 2.2);
+  mk(pin, sph(0.2, 14, 10), pinMat, 0, 0.16, 0, o);
+  mk(pin, new THREE.ConeGeometry(0.15, 0.36, 12), pinMat, 0, -0.14, 0, { r: [PI, 0, 0], cast: false, recv: false });
+  const ringMat = glow(room, mint, 1.8, { transparent: true, opacity: 0.9, side: THREE.DoubleSide });
+  const ring = mk(Rt, new THREE.RingGeometry(0.42, 0.5, 32), ringMat, ix + 1.3, 0.16, 1.2, { r: FLAT, cast: false, recv: false });
+
+  // мятные стрелки маршрута перед машиной
+  const chev = new THREE.Shape();
+  [[-0.5, 0.22], [0, -0.22], [0.5, 0.22], [0.5, 0.42], [0, -0.02], [-0.5, 0.42]].forEach(([x, y], k) => (k ? chev.lineTo(x, y) : chev.moveTo(x, y)));
+  chev.closePath();
+  const chevGeo = new THREE.ShapeGeometry(chev);
+  const chevs = [0, 1, 2].map((k) => {
+    const m = glow(room, mint, 2.0, { transparent: true, opacity: 0.95 });
+    mk(Rt, chevGeo, m, 0.78 + k * 0.06, 0.02, 2.25 + k * 0.56, { r: FLAT, cast: false, recv: false });
+    return m;
+  });
+
+  room.tick.push((t) => {
+    crown.rotation.z = Math.sin(t * 0.7) * 0.035; crown.rotation.x = Math.cos(t * 0.53) * 0.03;
+    arm.rotation.z = -0.5 + Math.sin(t * 5.2) * 0.32; // машет таксисту
+    pin.position.y = 2.5 + Math.sin(t * 2.4) * 0.09; pin.rotation.y = t * 1.2;
+    const pulse = 1 + (Math.sin(t * 2.4) * 0.5 + 0.5) * 0.3; ring.scale.set(pulse, pulse, 1); ringMat.userData.f = 1.25 - (pulse - 1) * 2.2;
+    chevs.forEach((m, k) => { m.userData.f = 0.3 + 0.7 * Math.max(0, Math.sin(t * 3.2 - k * 1.05)); });
+    signMat.userData.f = 0.93 + 0.07 * Math.sin(t * 9) + (flick(t, 3) > 0.92 ? -0.25 : 0);
+    car.position.y = Math.sin(t * 11) * 0.004; // мотор работает
+  });
+  return room;
+}
+
 /* ============================== камера и раскладка ============================== */
 function placeCam(c, target, dist, az, el) {
   c.position.set(target.x + dist * Math.cos(el) * Math.sin(az), target.y + dist * Math.sin(el), target.z + dist * Math.cos(el) * Math.cos(az));
@@ -1796,8 +2048,9 @@ function layout() {
   // на узком экране комнаты стоят «этажами» поперёк взгляда камеры — все одного размера
   const upv = new THREE.Vector3(-Math.sin(BASE_EL) * Math.sin(BASE_AZ), Math.cos(BASE_EL), -Math.sin(BASE_EL) * Math.cos(BASE_AZ));
   rooms.forEach((r, i) => {
-    const k = i - (N - 1) / 2;
-    if (portrait) r.group.position.copy(upv).multiplyScalar((N - 1 - i) * 17.2);
+    const k = i - (NR - 1) / 2;
+    if (portrait) r.group.position.copy(upv).multiplyScalar((N - 1 - i) * FLOOR);
+    else if (r.g.side) r.group.position.copy(right).multiplyScalar((NR - 1) / 2 * 15.6 + 13.8).addScaledVector(fwd, -3.6); // улица с такси — правее комнат и ближе к зрителю
     else r.group.position.copy(right).multiplyScalar(k * 15.6).addScaledVector(fwd, k === 0 ? 5 : -1.2); // средняя комната чуть дальше — «галочка»
   });
   const E = portrait ? 46 : 32;
@@ -1829,7 +2082,7 @@ function updateGoal(instant = false) {
     res = fitView([roomBox(r)], focusRect(), goal.az + user.az, goal.el + user.el);
   } else {
     goal.az = BASE_AZ; goal.el = BASE_EL;
-    res = fitView(rooms.map((r) => roomBox(r, portrait ? 2.4 : 2.6)), overviewRect(), goal.az + user.az, goal.el + user.el);
+    res = fitView(rooms.map((r) => roomBox(r, portrait ? (N > 3 ? 3.6 : 2.4) : 2.6)), overviewRect(), goal.az + user.az, goal.el + user.el);
   }
   goal.target.copy(res.target); goal.dist = res.dist;
   if (instant) { cur.target.copy(goal.target); cur.dist = goal.dist; cur.az = goal.az + user.az; cur.el = goal.el + user.el; }
@@ -1971,7 +2224,7 @@ function applySize() {
 /* ============================== запуск ============================== */
 async function loadFonts() {
   if (!document.fonts || !document.fonts.load) return;
-  const list = ['800 80px Podkova', '700 30px Podkova', '800 80px Unbounded', '600 34px Unbounded', '700 40px "Golos Text"', '400 30px "Dela Gothic One"', '700 40px "Cormorant SC"'];
+  const list = ['800 80px Podkova', '700 30px Podkova', '800 80px Unbounded', '600 34px Unbounded', '700 40px "Golos Text"', '400 30px "Dela Gothic One"', '700 40px "Cormorant SC"', 'italic 800 60px "Fira Sans"'];
   try {
     await Promise.race([Promise.all(list.map((f) => document.fonts.load(f, 'АБВ'))), new Promise((r) => setTimeout(r, 3500))]);
   } catch (e) { /* шрифты не обязательны */ }
@@ -2039,6 +2292,7 @@ async function start() {
   buildSaloon(0);
   buildLounge(1);
   buildDungeon(2);
+  buildStreet(3);
 
   // редкая пыль над всем клубом
   {
