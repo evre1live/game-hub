@@ -2,7 +2,7 @@
 // (three.js и шрифты) локальными файлами из node_modules, чтобы тесты шли без интернета.
 const fs = require('fs'), path = require('path');
 const NM = path.join(__dirname, '..', 'node_modules');
-const FONTS = { 'dela-gothic-one': ['400'], 'golos-text': ['400', '500', '600', '700'], unbounded: ['600', '800'], 'cormorant-sc': ['700'], podkova: ['700', '800'], 'fira-sans': ['800-italic'] };
+const FONTS = { 'dela-gothic-one': ['400'], 'golos-text': ['400', '500', '600', '700'], unbounded: ['600', '800'], 'cormorant-sc': ['700'], podkova: ['700', '800'], 'fira-sans': ['800-italic'], pacifico: ['400'] };
 function fontCss() {
   let css = '';
   for (const [pkg, ws] of Object.entries(FONTS)) for (const w of ws) {
